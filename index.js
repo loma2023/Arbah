@@ -15,12 +15,12 @@ const JWT_SECRET = process.env.JWT_SECRET || "ArbahERP-Secret-Key-2026";
 
 // ===== View Engine =====
 app.set("view engine", "ejs");
-app.set("views", path.join(__dirname, "Views"));
+app.set("views", path.join(__dirname, "views"));
 
 // ═══════════════════════════════════════════════════════════
 //   Middleware
 // ═══════════════════════════════════════════════════════════
-app.use(express.static(path.join(__dirname, "public")));
+app.use(express.static(path.join(__dirname, "Public")));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(cookieParser());
@@ -73,7 +73,7 @@ app.use("/api/Revenues", require("./Routes/RevenueRoutes"));
 app.use("/api/FixedAssets", require("./Routes/FixedAssetRoutes"));
 app.use("/api/JournalEntries", require("./Routes/JournalEntryRoutes"));
 app.use("/api/Vouchers", require("./Routes/VoucherRoutes"));
-app.use("/", require("./routes/LedgerRoutes"));
+app.use("/", require("./Routes/LedgerRoutes"));
 app.use("/api/TrialBalance", require("./Routes/TrialBalanceRoutes"));
 app.use("/api/IncomeStatement", require("./Routes/IncomeStatementRoutes"));
 app.use("/api/BalanceSheet", require("./Routes/BalanceSheetRoutes"));
